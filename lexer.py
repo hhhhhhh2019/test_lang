@@ -50,7 +50,7 @@ class TokenType(Enum):
         return self.name
 
 
-def lexer(inp: str) -> list[ASTNode]:
+def lexer(inp: str) -> list[tuple[TokenType, ASTNode | None]]:
     inp = re.findall(r"(==|!=|!|\"|#|\$|%|&|'|\(|\)|\*|\+|,|-|\.|/|:|;|<|=|>|\?|@|\[|\\|\]|\^|_|`|{|\||}|~|\d+|\w+)", inp)
 
     def process(tok: str) -> tuple[TokenType, ASTNode | None]:
@@ -105,4 +105,4 @@ def lexer(inp: str) -> list[ASTNode]:
         else:
             return (TokenType.ID, Id(tok))
             
-    return list(map(process, inp))
+    return [process(tok) for tok in inp]
