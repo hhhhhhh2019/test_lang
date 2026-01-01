@@ -9,16 +9,14 @@ code = """
 let
   f = 2;
 in
-  f
+  f * 5
 """
 
 tokens = lexer(code)
 
-print(tokens)
-
 root = parse(tokens)
 
-print(root)
+print(repr(root))
 
 
 # root = App(
