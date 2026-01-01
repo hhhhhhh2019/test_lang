@@ -184,6 +184,12 @@ class Mul(BinNode):
 
 
 @dataclass(init=False)
+class Div(BinNode):
+    def name(self) -> str:
+        return "/"
+
+
+@dataclass(init=False)
 class LOr(BinNode):
     def name(self) -> str:
         return "lor"
