@@ -17,33 +17,34 @@ class TokenType(Enum):
     SEMICOLON = 7,
     ASSIGN = 8,
     EQ = 9,
-    LESS = 10,
-    LEQ = 11,
-    MORE = 12,
-    MEQ = 13,
-    IF = 14,
-    THEN = 15,
-    ELSE = 16,
-    LET = 17,
-    IN = 18,
-    OR = 19,
-    AND = 20,
-    NOT = 21,
-    PLUS = 22,
-    MINUS = 23,
-    STAR = 24,
-    SLASH = 25,
-    EXPR = 26,
-    E1 = 27,
-    E2 = 28,
-    E3 = 29,
-    E4 = 30,
-    E5 = 31,
-    E6 = 32,
-    E7 = 33,
-    E8 = 34,
-    VAL = 35,
-    SETBODY = 36
+    NEQ = 10,
+    LESS = 11,
+    LEQ = 12,
+    MORE = 13,
+    MEQ = 14,
+    IF = 15,
+    THEN = 16,
+    ELSE = 17,
+    LET = 18,
+    IN = 19,
+    OR = 20,
+    AND = 21,
+    NOT = 22,
+    PLUS = 23,
+    MINUS = 24,
+    STAR = 25,
+    SLASH = 26,
+    EXPR = 27,
+    E1 = 28,
+    E2 = 29,
+    E3 = 30,
+    E4 = 31,
+    E5 = 32,
+    E6 = 33,
+    E7 = 34,
+    E8 = 35,
+    VAL = 36,
+    SETBODY = 37
 
 
     def __repr__(self):
@@ -67,6 +68,8 @@ def lexer(inp: str) -> list[tuple[TokenType, ASTNode | None]]:
                 return (TokenType.ASSIGN, None)
             case '==':
                 return (TokenType.EQ, None)
+            case '!=':
+                return (TokenType.NEQ, None)
             case '<':
                 return (TokenType.LESS, None)
             case '<=':
