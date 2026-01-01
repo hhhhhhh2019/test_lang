@@ -7,9 +7,9 @@ from eval_lazy import evaluable, eval
 
 code = """
 let
-  f = 2;
+  f = a: x: if x == 0 then a else f (a + x) (x - 1);
 in
-  f * 5
+  f 0 10
 """
 
 tokens = lexer(code)
@@ -18,46 +18,10 @@ root = parse(tokens)
 
 print(repr(root))
 
+while evaluable(root):
+    # print()
+    root = eval(root)
+    print(root)
+    # print(repr(root))
 
-# root = App(
-#     App(
-#         Id('f'),
-#         Number(0)
-#     ),
-#     Number(10)
-# ).with_env({
-#     'f':
-#     Func(
-#         'a',
-#         Func(
-#             'x',
-#             Cond(
-#                 Eq(Id('x'), Number(0)),
-#                 Id('a'),
-#                 App(
-#                     App(
-#                         Id('f'),
-#                         Sum(
-#                             Id('a'),
-#                             Id('x')
-#                         )
-#                     ),
-#                     Sub(
-#                         Id('x'),
-#                         Number(1)
-#                     )
-#                 )
-#             )
-#         )
-#     )
-# })
-
-# print(repr(root))
-
-# while evaluable(root):
-#     # print()
-#     root = eval(root)
-#     # print(root)
-#     # print(repr(root))
-
-# print(root)
+print(root)
